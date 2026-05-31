@@ -1,0 +1,121 @@
+/* Portal Selection Page */
+body:has(.portal-container) {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe, #74b9ff);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.portal-container {
+    text-align: center;
+    padding: 2rem;
+    width: 100%;
+    max-width: 800px;
+}
+
+.portal-header h1 {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 0.25rem;
+}
+
+.portal-header p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.1rem;
+    margin: 0.25rem 0;
+}
+
+.portal-prompt {
+    margin-top: 1.5rem !important;
+    font-size: 1.2rem !important;
+    font-weight: 500;
+}
+
+.portal-cards {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.portal-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    width: 300px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.portal-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+
+.portal-icon {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 1.5rem;
+}
+
+.portal-icon img {
+    width: 100%;
+    height: 100%;
+}
+
+.portal-card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.portal-card p {
+    color: #636e72;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.student-card h2 {
+    color: #6c5ce7;
+}
+
+.parent-card h2 {
+    color: #00b894;
+}
+
+.student-card:hover {
+    border: 2px solid #6c5ce7;
+}
+
+.parent-card:hover {
+    border: 2px solid #00b894;
+}
+
+.portal-card {
+    border: 2px solid transparent;
+}
+
+/* Responsive */
+@media (max-width: 680px) {
+    .portal-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .portal-card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .portal-header h1 {
+        font-size: 2rem;
+    }
+}

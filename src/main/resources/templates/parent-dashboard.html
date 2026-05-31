@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Parent Dashboard - 8th Grade Math Recap</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+    <link rel="stylesheet" th:href="@{/css/nav.css}"/>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"/>
+    <link rel="stylesheet" th:href="@{/css/parent-dashboard.css}"/>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar parent-sidebar">
+            <a th:href="@{/parent/dashboard}" class="nav-item active" title="Dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard</span>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="app-header parent-header">
+                <h1>👨‍👩‍👧 Parent Dashboard</h1>
+                <div class="profile-section" th:if="${user != null}">
+                    <div class="profile-info">
+                        <span class="avatar" th:text="${user.avatar}"></span>
+                        <span class="display-name" th:text="${user.displayName}"></span>
+                    </div>
+                    <a th:href="@{/logout}" class="sign-out">Sign out</a>
+                </div>
+            </header>
+
+            <!-- Overview Stats -->
+            <div class="admin-stats parent-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value" th:text="${totalStudents}"></div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-value" th:text="${totalTests}"></div>
+                    <div class="stat-label">Tests Taken</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" th:text="${#numbers.formatDecimal(averageScore, 0, 1)} + '%'"></div>
+                    <div class="stat-label">Average Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" th:text="${#numbers.formatDecimal(passRate, 0, 1)} + '%'"></div>
+                    <div class="stat-label">Pass Rate</div>
+                </div>
+            </div>
+
+            <!-- Student Summaries -->
+            <div class="parent-section">
+                <h3>📚 Student Overview</h3>
+                <div class="student-cards-grid">
+                    <div class="student-summary-card" th:each="student : ${students}">
+                        <div class="student-card-header">
+                            <div class="student-identity">
+                                <span class="student-avatar" th:if="${student.avatarType == 'emoji'}" th:text="${student.avatar}"></span>
+                                <img class="student-avatar-img" th:if="${student.avatarType == 'image'}" th:src="${student.avatar}" alt="avatar"/>
+                                <div>
+                                    <div class="student-name" th:text="${student.displayName}"></div>
+                                    <div class="student-username" th:text="'@' + ${student.username}"></div>
+                                </div>
+                            </div>
+                            <div class="student-badge-count" th:if="${student.badgeCount > 0}">
+                                🏆 <span th:text="${student.badgeCount}"></span>
+                            </div>
+                        </div>
+                        <div class="student-stats-row">
+                            <div class="student-stat">
+                                <span class="student-stat-value" th:text="${student.testsCompleted}"></span>
+                                <span class="student-stat-label">Tests</span>
+                            </div>
+                            <div class="student-stat">
+                                <span class="student-stat-value" th:text="${student.averageScore} + '%'"></span>
+                                <span class="student-stat-label">Avg Score</span>
+                            </div>
+                            <div class="student-stat">
+                                <span class="student-stat-value" th:text="${student.passRate} + '%'"></span>
+                                <span class="student-stat-label">Pass Rate</span>
+                            </div>
+                        </div>
+                        <div class="student-last-active" th:if="${student.lastActivity != null}">
+                            Last active: <span th:text="${#temporals.format(student.lastActivity, 'MMM dd, yyyy HH:mm')}"></span>
+                        </div>
+                        <div class="student-last-active" th:if="${student.lastActivity == null}">
+                            No activity yet
+                        </div>
+                    </div>
+                </div>
+                <div th:if="${#lists.isEmpty(students)}" class="empty-state">
+                    <p>No students have signed up yet.</p>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="parent-section">
+                <h3>🕐 Recent Activity</h3>
+                <div class="activity-list">
+                    <div class="activity-item" th:each="activity : ${recentActivity}">
+                        <div class="activity-avatar">
+                            <span th:if="${activity.avatarType == 'emoji'}" th:text="${activity.avatar}"></span>
+                            <img th:if="${activity.avatarType == 'image'}" th:src="${activity.avatar}" alt="avatar" class="activity-avatar-img"/>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-main">
+                                <span class="activity-student" th:text="${activity.studentName}"></span>
+                                completed
+                                <span class="activity-test" th:text="${activity.testName}"></span>
+                            </div>
+                            <div class="activity-meta">
+                                <span class="activity-category" th:text="${activity.category}"></span>
+                                <span class="activity-difficulty" th:classappend="${activity.difficulty?.toLowerCase()}" th:text="${activity.difficulty}"></span>
+                                <span class="activity-time" th:text="${#temporals.format(activity.result.completedAt, 'MMM dd, HH:mm')}"></span>
+                            </div>
+                        </div>
+                        <div class="activity-score">
+                            <span class="score-number" th:text="${activity.result.score} + '/' + ${activity.result.totalQuestions}"></span>
+                            <span class="score-pass" th:if="${activity.result.passed}">✅</span>
+                            <span class="score-fail" th:if="${!activity.result.passed}">❌</span>
+                        </div>
+                    </div>
+                </div>
+                <div th:if="${#lists.isEmpty(recentActivity)}" class="empty-state">
+                    <p>No test activity yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

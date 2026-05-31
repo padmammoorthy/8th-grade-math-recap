@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Parent Login - 8th Grade Math Recap</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"/>
+    <style>
+        body:has(.auth-container) {
+            background: linear-gradient(135deg, #00b894, #55efc4, #81ecec);
+        }
+        .auth-title {
+            color: #00b894;
+        }
+        .form-group input:focus {
+            border-color: #00b894;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #00b894, #55efc4);
+        }
+        .btn-submit:hover {
+            box-shadow: 0 4px 12px rgba(0, 184, 148, 0.4);
+        }
+        .auth-footer a {
+            color: #00b894;
+        }
+        .portal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #e8f8f5;
+            border: 1px solid #b2dfdb;
+            border-radius: 20px;
+            padding: 0.4rem 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: #00b894;
+            font-weight: 500;
+        }
+        .portal-badge img {
+            width: 20px;
+            height: 20px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #636e72;
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        .back-link:hover {
+            color: #00b894;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <a th:href="@{/portal}" class="back-link">← Back to portal selection</a>
+
+            <div style="text-align: center;">
+                <div class="portal-badge">
+                    <img th:src="@{/images/parent-icon.svg}" alt=""/>
+                    Parent Portal
+                </div>
+            </div>
+
+            <h1 class="auth-title">🎓 Math Recap</h1>
+            <p class="auth-subtitle">Parent Sign In</p>
+
+            <div th:if="${param.error}" class="alert alert-error">
+                Invalid username or password
+            </div>
+            <div th:if="${param.roleError}" class="alert alert-error">
+                This account is not a parent account. Please use the Student Portal.
+            </div>
+            <div th:if="${param.logout}" class="alert alert-success">
+                You have been signed out
+            </div>
+            <div th:if="${param.success}" class="alert alert-success">
+                Account created! Please sign in.
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <input type="hidden" name="portal" value="parent"/>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autofocus placeholder="Enter your username"/>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password"/>
+                </div>
+                <button type="submit" class="btn-submit">Sign In as Parent</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a th:href="@{/signup/parent}">Create parent account</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

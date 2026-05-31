@@ -39,7 +39,7 @@
         <div class="main-content">
             <!-- Header -->
             <header class="app-header">
-                <h1><span th:text="${lesson.icon}"></span> <span th:text="${lesson.title}"></span></h1>
+                <h1><span class="header-section-num" th:text="${lesson.icon}"></span> <span th:text="${lesson.title}"></span></h1>
                 <div class="profile-section" th:if="${user != null}">
                     <div class="profile-info">
                         <span class="avatar" th:if="${user.avatarType == 'emoji'}" th:text="${user.avatar}"></span>
@@ -53,15 +53,20 @@
             <div class="lessons-layout">
                 <!-- TOC Panel -->
                 <aside class="toc-panel">
-                    <h3>All Lessons</h3>
-                    <ul class="toc-list">
-                        <li th:each="l : ${allLessons}" class="toc-item" th:classappend="${l.slug == lesson.slug} ? 'active' : ''">
-                            <a th:href="@{/lessons/{slug}(slug=${l.slug})}">
-                                <span th:text="${l.icon}"></span>
-                                <span th:text="${l.title}"></span>
-                            </a>
-                        </li>
-                    </ul>
+                    <h3>Table of Contents</h3>
+                    <div class="toc-chapters">
+                        <div th:each="entry : ${lessonsByChapter}" class="toc-chapter">
+                            <div class="toc-chapter-title" th:text="${entry.key}"></div>
+                            <ul class="toc-list">
+                                <li th:each="l : ${entry.value}" class="toc-item" th:classappend="${l.slug == lesson.slug} ? 'active' : ''">
+                                    <a th:href="@{/lessons/{slug}(slug=${l.slug})}">
+                                        <span class="toc-section-num" th:text="${l.icon}"></span>
+                                        <span th:text="${l.title}"></span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </aside>
 
                 <!-- Lesson Detail -->

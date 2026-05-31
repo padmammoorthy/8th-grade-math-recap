@@ -54,21 +54,26 @@
                 <!-- TOC Panel -->
                 <aside class="toc-panel">
                     <h3>Table of Contents</h3>
-                    <ul class="toc-list">
-                        <li th:each="lesson : ${allLessons}" class="toc-item">
-                            <a th:href="@{/lessons/{slug}(slug=${lesson.slug})}">
-                                <span th:text="${lesson.icon}"></span>
-                                <span th:text="${lesson.title}"></span>
-                            </a>
-                        </li>
-                    </ul>
+                    <div class="toc-chapters">
+                        <div th:each="entry : ${lessonsByChapter}" class="toc-chapter">
+                            <div class="toc-chapter-title" th:text="${entry.key}"></div>
+                            <ul class="toc-list">
+                                <li th:each="lesson : ${entry.value}" class="toc-item">
+                                    <a th:href="@{/lessons/{slug}(slug=${lesson.slug})}">
+                                        <span class="toc-section-num" th:text="${lesson.icon}"></span>
+                                        <span th:text="${lesson.title}"></span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </aside>
 
                 <!-- Lessons Grid -->
                 <div class="lessons-content">
                     <div class="lessons-grid">
                         <div th:each="lesson : ${lessons}" class="lesson-card">
-                            <div class="lesson-card-icon" th:text="${lesson.icon}"></div>
+                            <div class="lesson-card-section-num" th:text="${lesson.icon}"></div>
                             <h3 class="lesson-card-title" th:text="${lesson.title}"></h3>
                             <p class="lesson-card-desc" th:text="${lesson.description}"></p>
                             <a th:href="@{/lessons/{slug}(slug=${lesson.slug})}" class="lesson-card-link">Start Lesson →</a>

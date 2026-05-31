@@ -1,0 +1,263 @@
+/* Parent Dashboard Theme */
+.parent-header {
+    background: linear-gradient(135deg, #00b894, #55efc4);
+}
+
+.parent-sidebar .nav-item.active {
+    background: #e8f8f5;
+    color: #00b894;
+}
+
+.parent-sidebar .nav-item:hover {
+    background: #e8f8f5;
+    color: #00b894;
+}
+
+.parent-stats .stat-value {
+    color: #00b894;
+}
+
+/* Parent Section */
+.parent-section {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 1.5rem;
+}
+
+.parent-section h3 {
+    margin-bottom: 1.25rem;
+    font-size: 1.1rem;
+    color: #2d3436;
+}
+
+/* Student Cards Grid */
+.student-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.student-summary-card {
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.student-summary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.student-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.student-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.student-avatar {
+    font-size: 1.8rem;
+}
+
+.student-avatar-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.student-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #2d3436;
+}
+
+.student-username {
+    font-size: 0.8rem;
+    color: #636e72;
+}
+
+.student-badge-count {
+    font-size: 0.85rem;
+    background: #ffeaa7;
+    padding: 0.3rem 0.6rem;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+/* Student Stats Row */
+.student-stats-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.student-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    padding: 0.5rem;
+    background: white;
+    border-radius: 8px;
+}
+
+.student-stat-value {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #00b894;
+}
+
+.student-stat-label {
+    font-size: 0.7rem;
+    color: #636e72;
+    text-transform: uppercase;
+    margin-top: 0.15rem;
+}
+
+.student-last-active {
+    font-size: 0.8rem;
+    color: #636e72;
+    text-align: right;
+}
+
+/* Activity List */
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    background: #f9f9f9;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.activity-item:hover {
+    background: #f0f0f0;
+}
+
+.activity-avatar {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.activity-avatar-img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.activity-details {
+    flex: 1;
+}
+
+.activity-main {
+    font-size: 0.9rem;
+    color: #2d3436;
+}
+
+.activity-student {
+    font-weight: 600;
+}
+
+.activity-test {
+    font-weight: 500;
+    color: #00b894;
+}
+
+.activity-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    align-items: center;
+}
+
+.activity-category {
+    font-size: 0.75rem;
+    background: #e0e0e0;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    text-transform: capitalize;
+}
+
+.activity-difficulty {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.activity-difficulty.easy {
+    background: #e8f8f5;
+    color: #00b894;
+}
+
+.activity-difficulty.medium {
+    background: #ffeaa7;
+    color: #e17055;
+}
+
+.activity-difficulty.hard {
+    background: #ffeaea;
+    color: #d63031;
+}
+
+.activity-time {
+    font-size: 0.75rem;
+    color: #636e72;
+}
+
+.activity-score {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.score-number {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #2d3436;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #636e72;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .student-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-item {
+        flex-wrap: wrap;
+    }
+
+    .activity-score {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 0.5rem;
+    }
+}

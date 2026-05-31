@@ -8,17 +8,21 @@ public class LessonContent {
     private String title;
     private String icon;
     private String description;
+    private String chapter;
+    private int lessonNumber;
     private List<Section> sections;
     private List<String> keyTakeaways;
 
     public LessonContent() {
     }
 
-    public LessonContent(String slug, String title, String icon, String description, List<Section> sections, List<String> keyTakeaways) {
+    public LessonContent(String slug, String title, String icon, String description, String chapter, int lessonNumber, List<Section> sections, List<String> keyTakeaways) {
         this.slug = slug;
         this.title = title;
         this.icon = icon;
         this.description = description;
+        this.chapter = chapter;
+        this.lessonNumber = lessonNumber;
         this.sections = sections;
         this.keyTakeaways = keyTakeaways;
     }
@@ -53,6 +57,22 @@ public class LessonContent {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getChapter() {
+        return chapter;
+    }
+
+    public void setChapter(String chapter) {
+        this.chapter = chapter;
+    }
+
+    public int getLessonNumber() {
+        return lessonNumber;
+    }
+
+    public void setLessonNumber(int lessonNumber) {
+        this.lessonNumber = lessonNumber;
     }
 
     public List<Section> getSections() {

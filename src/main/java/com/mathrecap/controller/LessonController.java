@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class LessonController {
@@ -30,6 +31,7 @@ public class LessonController {
     public String lessonsPage(@RequestParam(defaultValue = "0") int page, Model model, Authentication auth) {
         AppUser user = getUser(auth);
         List<LessonContent> allLessons = lessonContentService.getAllLessons();
+        Map<String, List<LessonContent>> lessonsByChapter = lessonContentService.getLessonsByChapter();
 
         int totalPages = (int) Math.ceil((double) allLessons.size() / PAGE_SIZE);
         int start = page * PAGE_SIZE;
@@ -40,6 +42,7 @@ public class LessonController {
         model.addAttribute("user", user);
         model.addAttribute("lessons", pageLessons);
         model.addAttribute("allLessons", allLessons);
+        model.addAttribute("lessonsByChapter", lessonsByChapter);
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", totalPages);
         return "lessons";
@@ -52,10 +55,12 @@ public class LessonController {
                 .orElseThrow(() -> new RuntimeException("Lesson not found: " + slug));
 
         List<LessonContent> allLessons = lessonContentService.getAllLessons();
+        Map<String, List<LessonContent>> lessonsByChapter = lessonContentService.getLessonsByChapter();
 
         model.addAttribute("user", user);
         model.addAttribute("lesson", lesson);
         model.addAttribute("allLessons", allLessons);
+        model.addAttribute("lessonsByChapter", lessonsByChapter);
         return "lesson-detail";
     }
 

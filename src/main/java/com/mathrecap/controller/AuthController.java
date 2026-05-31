@@ -20,14 +20,34 @@ public class AuthController {
         this.passwordEncoder = passwordEncoder;
     }
 
+    @GetMapping("/portal")
+    public String portalSelect() {
+        return "portal-select";
+    }
+
     @GetMapping("/login")
     public String loginPage() {
         return "login";
     }
 
+    @GetMapping("/login/student")
+    public String studentLoginPage() {
+        return "login-student";
+    }
+
+    @GetMapping("/login/parent")
+    public String parentLoginPage() {
+        return "login-parent";
+    }
+
     @GetMapping("/signup")
     public String signupPage() {
         return "signup";
+    }
+
+    @GetMapping("/signup/parent")
+    public String parentSignupPage() {
+        return "signup-parent";
     }
 
     @PostMapping("/signup")
@@ -38,6 +58,11 @@ public class AuthController {
                          @RequestParam(required = false, defaultValue = "emoji") String avatarType,
                          @RequestParam(required = false) String imageUrl,
                          Model model) {
+
+        if (userRepository.existsByUsernameAndRole(username, "PARENT")) {
+            model.addAttribute("error", "This username is already taken by a parent account. Please choose a different one.");
+            return "signup";
+        }
 
         if (userRepository.existsByUsername(username)) {
             model.addAttribute("error", "Username already exists");
@@ -64,6 +89,40 @@ public class AuthController {
         );
 
         userRepository.save(user);
-        return "redirect:/login?success";
+        return "redirect:/login/student?success";
+    }
+
+    @PostMapping("/signup/parent")
+    public String parentSignup(@RequestParam String username,
+                               @RequestParam String password,
+                               @RequestParam String displayName,
+                               Model model) {
+
+        if (userRepository.existsByUsernameAndRole(username, "USER")) {
+            model.addAttribute("error", "This username is already taken by a student account. Please choose a different one.");
+            return "signup-parent";
+        }
+
+        if (userRepository.existsByUsername(username)) {
+            model.addAttribute("error", "Username already exists");
+            return "signup-parent";
+        }
+
+        if (password.length() < 4) {
+            model.addAttribute("error", "Password must be at least 4 characters");
+            return "signup-parent";
+        }
+
+        AppUser user = new AppUser(
+                username,
+                passwordEncoder.encode(password),
+                displayName,
+                "👨‍👩‍👧",
+                "emoji",
+                "PARENT"
+        );
+
+        userRepository.save(user);
+        return "redirect:/login/parent?success";
     }
 }
