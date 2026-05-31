@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${lesson.title} + ' - Math Recap'">Lesson</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+    <link rel="stylesheet" th:href="@{/css/nav.css}"/>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"/>
+    <link rel="stylesheet" th:href="@{/css/lessons.css}"/>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <a th:href="@{/lessons}" class="nav-item active" title="Lessons">
+                <span class="nav-icon">🎓</span>
+                <span class="nav-label">Lessons</span>
+            </a>
+            <a th:href="@{/quiz}" class="nav-item" title="Practice">
+                <span class="nav-icon">✏️</span>
+                <span class="nav-label">Practice</span>
+            </a>
+            <a th:href="@{/tests}" class="nav-item" title="Tests">
+                <span class="nav-icon">📝</span>
+                <span class="nav-label">Tests</span>
+            </a>
+            <a th:href="@{/badges}" class="nav-item" title="Badges">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Badges</span>
+            </a>
+            <a th:if="${user != null and user.role == 'ADMIN'}" th:href="@{/admin}" class="nav-item" title="Admin">
+                <span class="nav-icon">🔧</span>
+                <span class="nav-label">Admin</span>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <h1><span th:text="${lesson.icon}"></span> <span th:text="${lesson.title}"></span></h1>
+                <div class="profile-section" th:if="${user != null}">
+                    <div class="profile-info">
+                        <span class="avatar" th:if="${user.avatarType == 'emoji'}" th:text="${user.avatar}"></span>
+                        <img class="avatar-img" th:if="${user.avatarType == 'image'}" th:src="${user.avatar}" alt="avatar"/>
+                        <span class="display-name" th:text="${user.displayName}"></span>
+                    </div>
+                    <a th:href="@{/logout}" class="sign-out">Sign out</a>
+                </div>
+            </header>
+
+            <div class="lessons-layout">
+                <!-- TOC Panel -->
+                <aside class="toc-panel">
+                    <h3>All Lessons</h3>
+                    <ul class="toc-list">
+                        <li th:each="l : ${allLessons}" class="toc-item" th:classappend="${l.slug == lesson.slug} ? 'active' : ''">
+                            <a th:href="@{/lessons/{slug}(slug=${l.slug})}">
+                                <span th:text="${l.icon}"></span>
+                                <span th:text="${l.title}"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Lesson Detail -->
+                <div class="lesson-detail">
+                    <p class="lesson-description" th:text="${lesson.description}"></p>
+
+                    <div th:each="section, iter : ${lesson.sections}" class="lesson-section">
+                        <div class="section-number" th:text="${iter.index + 1}"></div>
+                        <h2 class="section-heading" th:text="${section.heading}"></h2>
+                        <p class="section-explanation" th:text="${section.explanation}"></p>
+
+                        <div th:if="${section.illustration != null}" class="illustration-container" th:utext="${section.illustration}"></div>
+
+                        <div th:each="example : ${section.examples}" class="worked-example">
+                            <h4 class="example-problem" th:text="${example.problem}"></h4>
+                            <ol class="example-steps">
+                                <li th:each="step : ${example.steps}" th:text="${step}"></li>
+                            </ol>
+                            <div class="example-answer">
+                                <strong>Answer:</strong> <span th:text="${example.answer}"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="key-takeaways">
+                        <h3>🔑 Key Takeaways</h3>
+                        <ul>
+                            <li th:each="takeaway : ${lesson.keyTakeaways}" th:text="${takeaway}"></li>
+                        </ul>
+                    </div>
+
+                    <a th:href="@{/lessons}" class="back-link">← Back to all lessons</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

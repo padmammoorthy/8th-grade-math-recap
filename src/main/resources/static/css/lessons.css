@@ -1,0 +1,263 @@
+/* Lessons Layout */
+.lessons-layout {
+    display: flex;
+    gap: 2rem;
+}
+
+/* TOC Panel */
+.toc-panel {
+    width: 240px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    background: white;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.toc-panel h3 {
+    font-size: 0.9rem;
+    color: #636e72;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.toc-list {
+    list-style: none;
+}
+
+.toc-item {
+    margin-bottom: 0.25rem;
+}
+
+.toc-item a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #2d3436;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.toc-item a:hover {
+    background: #f8f7ff;
+    color: #6c5ce7;
+}
+
+.toc-item.active a {
+    background: #f0edff;
+    color: #6c5ce7;
+    font-weight: 600;
+}
+
+/* Lessons Grid */
+.lessons-content {
+    flex: 1;
+}
+
+.lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+
+/* Lesson Cards */
+.lesson-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.lesson-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.lesson-card-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.lesson-card-title {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+}
+
+.lesson-card-desc {
+    color: #636e72;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.lesson-card-link {
+    color: #6c5ce7;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.lesson-card-link:hover {
+    text-decoration: underline;
+}
+
+/* Lesson Detail */
+.lesson-detail {
+    flex: 1;
+    max-width: 800px;
+}
+
+.lesson-description {
+    color: #636e72;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* Sections */
+.lesson-section {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    position: relative;
+}
+
+.section-number {
+    position: absolute;
+    top: -12px;
+    left: 1.5rem;
+    width: 32px;
+    height: 32px;
+    background: #6c5ce7;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.section-heading {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    color: #2d3436;
+}
+
+.section-explanation {
+    color: #636e72;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+}
+
+/* Worked Examples */
+.worked-example {
+    border-left: 4px solid #6c5ce7;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    background: #fafafe;
+    border-radius: 0 8px 8px 0;
+}
+
+.example-problem {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: #2d3436;
+}
+
+.example-steps {
+    margin-left: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.example-steps li {
+    margin-bottom: 0.4rem;
+    color: #636e72;
+    line-height: 1.5;
+}
+
+/* Answer Box */
+.example-answer {
+    background: #e8f8f5;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    color: #00b894;
+}
+
+/* Key Takeaways */
+.key-takeaways {
+    background: #ffeaa7;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.key-takeaways h3 {
+    margin-bottom: 0.75rem;
+}
+
+.key-takeaways ul {
+    margin-left: 1.25rem;
+}
+
+.key-takeaways li {
+    margin-bottom: 0.4rem;
+    line-height: 1.5;
+}
+
+/* Illustration Container */
+.illustration-container {
+    margin: 1.25rem 0;
+    text-align: center;
+}
+
+.illustration-container svg {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Back Link */
+.back-link {
+    display: inline-block;
+    color: #6c5ce7;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .lessons-layout {
+        flex-direction: column;
+    }
+
+    .toc-panel {
+        width: 100%;
+        position: static;
+        max-height: none;
+    }
+
+    .lessons-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-section {
+        padding: 1.5rem;
+    }
+}

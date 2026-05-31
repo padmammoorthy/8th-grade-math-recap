@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Test Result - Math Recap</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+    <link rel="stylesheet" th:href="@{/css/nav.css}"/>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"/>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <a th:href="@{/lessons}" class="nav-item" title="Lessons">
+                <span class="nav-icon">🎓</span>
+                <span class="nav-label">Lessons</span>
+            </a>
+            <a th:href="@{/quiz}" class="nav-item" title="Practice">
+                <span class="nav-icon">✏️</span>
+                <span class="nav-label">Practice</span>
+            </a>
+            <a th:href="@{/tests}" class="nav-item active" title="Tests">
+                <span class="nav-icon">📝</span>
+                <span class="nav-label">Tests</span>
+            </a>
+            <a th:href="@{/badges}" class="nav-item" title="Badges">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Badges</span>
+            </a>
+            <a th:if="${user != null and user.role == 'ADMIN'}" th:href="@{/admin}" class="nav-item" title="Admin">
+                <span class="nav-icon">🔧</span>
+                <span class="nav-label">Admin</span>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <h1>📊 Test Result</h1>
+                <div class="profile-section" th:if="${user != null}">
+                    <div class="profile-info">
+                        <span class="avatar" th:if="${user.avatarType == 'emoji'}" th:text="${user.avatar}"></span>
+                        <img class="avatar-img" th:if="${user.avatarType == 'image'}" th:src="${user.avatar}" alt="avatar"/>
+                        <span class="display-name" th:text="${user.displayName}"></span>
+                    </div>
+                    <a th:href="@{/logout}" class="sign-out">Sign out</a>
+                </div>
+            </header>
+
+            <!-- Score Card -->
+            <div class="score-card" th:classappend="${result.passed} ? 'passed' : 'failed'">
+                <div class="score-icon" th:text="${result.passed} ? '🎉' : '📖'"></div>
+                <h2 th:text="${test.name}"></h2>
+                <p class="score-status" th:text="${result.passed} ? 'PASSED' : 'NEEDS REVIEW'"></p>
+                <div class="score-value">
+                    <span th:text="${result.score}"></span> / <span th:text="${result.totalQuestions}"></span>
+                </div>
+                <div class="score-bar">
+                    <div class="score-bar-fill" th:style="'width:' + ${result.percentage} + '%'"
+                         th:classappend="${result.passed} ? 'pass' : 'fail'"></div>
+                </div>
+                <p class="score-percentage" th:text="${#numbers.formatDecimal(result.percentage, 0, 1)} + '%'"></p>
+            </div>
+
+            <!-- New Badges -->
+            <div class="new-badges-section" th:if="${!newBadges.isEmpty()}">
+                <h3>🏆 New Badges Earned!</h3>
+                <div class="badges-row">
+                    <div th:each="badge : ${newBadges}" class="badge-item new">
+                        <span class="badge-emoji" th:text="${badge.badgeEmoji}"></span>
+                        <span class="badge-name" th:text="${badge.badgeName}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Incorrect Answers -->
+            <div class="review-section" th:if="${!incorrectQuestions.isEmpty()}">
+                <h3>📝 Review Incorrect Answers</h3>
+                <div th:each="iq : ${incorrectQuestions}" class="review-card">
+                    <p class="review-question" th:text="${iq.questionText}"></p>
+                    <div class="review-topic" th:if="${iq.topic != null}">
+                        <span class="topic-label" th:text="${iq.topic}"></span>
+                    </div>
+                    <div class="review-answers">
+                        <div class="wrong-answer">
+                            <span class="answer-icon">❌</span>
+                            <span>Your answer: </span>
+                            <strong th:text="${iq.userAnswerText}"></strong>
+                        </div>
+                        <div class="correct-answer">
+                            <span class="answer-icon">✅</span>
+                            <span>Correct answer: </span>
+                            <strong th:text="${iq.correctAnswerText}"></strong>
+                        </div>
+                    </div>
+                    <div class="review-hint" th:if="${iq.hint != null}">
+                        <span class="hint-icon">💡</span>
+                        <span th:text="${iq.hint}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="result-actions">
+                <a th:href="@{/tests/{id}(id=${test.id})}" class="btn-action btn-retry">Retake Test</a>
+                <a th:href="@{/tests}" class="btn-action btn-back">All Tests</a>
+                <a th:href="@{/badges}" class="btn-action btn-badges">View Badges</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin - 8th Grade Math Recap</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+    <link rel="stylesheet" th:href="@{/css/nav.css}"/>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"/>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <a th:href="@{/lessons}" class="nav-item" title="Lessons">
+                <span class="nav-icon">🎓</span>
+                <span class="nav-label">Lessons</span>
+            </a>
+            <a th:href="@{/quiz}" class="nav-item" title="Practice">
+                <span class="nav-icon">✏️</span>
+                <span class="nav-label">Practice</span>
+            </a>
+            <a th:href="@{/tests}" class="nav-item" title="Tests">
+                <span class="nav-icon">📝</span>
+                <span class="nav-label">Tests</span>
+            </a>
+            <a th:href="@{/badges}" class="nav-item" title="Badges">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Badges</span>
+            </a>
+            <a th:href="@{/admin}" class="nav-item active" title="Admin">
+                <span class="nav-icon">🔧</span>
+                <span class="nav-label">Admin</span>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <h1>🔧 Admin Dashboard</h1>
+                <div class="profile-section" th:if="${user != null}">
+                    <div class="profile-info">
+                        <span class="avatar" th:if="${user.avatarType == 'emoji'}" th:text="${user.avatar}"></span>
+                        <img class="avatar-img" th:if="${user.avatarType == 'image'}" th:src="${user.avatar}" alt="avatar"/>
+                        <span class="display-name" th:text="${user.displayName}"></span>
+                    </div>
+                    <a th:href="@{/logout}" class="sign-out">Sign out</a>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value" th:text="${totalUsers}"></div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-value" th:text="${totalTests}"></div>
+                    <div class="stat-label">Tests Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" th:text="${#numbers.formatDecimal(averageScore, 0, 1)} + '%'"></div>
+                    <div class="stat-label">Average Score</div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="admin-recent">
+                <h3>Recent Activity</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Test ID</th>
+                            <th>Score</th>
+                            <th>Passed</th>
+                            <th>Completed</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="result : ${recentResults}">
+                            <td th:text="${result.userId}"></td>
+                            <td th:text="${result.testId}"></td>
+                            <td th:text="${result.score} + '/' + ${result.totalQuestions}"></td>
+                            <td th:text="${result.passed} ? '✅' : '❌'"></td>
+                            <td th:text="${#temporals.format(result.completedAt, 'MMM dd, HH:mm')}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

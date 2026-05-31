@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tests - 8th Grade Math Recap</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+    <link rel="stylesheet" th:href="@{/css/nav.css}"/>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"/>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <a th:href="@{/lessons}" class="nav-item" title="Lessons">
+                <span class="nav-icon">🎓</span>
+                <span class="nav-label">Lessons</span>
+            </a>
+            <a th:href="@{/quiz}" class="nav-item" title="Practice">
+                <span class="nav-icon">✏️</span>
+                <span class="nav-label">Practice</span>
+            </a>
+            <a th:href="@{/tests}" class="nav-item active" title="Tests">
+                <span class="nav-icon">📝</span>
+                <span class="nav-label">Tests</span>
+            </a>
+            <a th:href="@{/badges}" class="nav-item" title="Badges">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Badges</span>
+            </a>
+            <a th:if="${user != null and user.role == 'ADMIN'}" th:href="@{/admin}" class="nav-item" title="Admin">
+                <span class="nav-icon">🔧</span>
+                <span class="nav-label">Admin</span>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <h1>📝 Tests</h1>
+                <div class="profile-section" th:if="${user != null}">
+                    <div class="profile-info">
+                        <span class="avatar" th:if="${user.avatarType == 'emoji'}" th:text="${user.avatar}"></span>
+                        <img class="avatar-img" th:if="${user.avatarType == 'image'}" th:src="${user.avatar}" alt="avatar"/>
+                        <span class="display-name" th:text="${user.displayName}"></span>
+                    </div>
+                    <a th:href="@{/logout}" class="sign-out">Sign out</a>
+                </div>
+            </header>
+
+            <!-- Algebra Tests -->
+            <section class="test-section">
+                <h2>📊 Algebra Tests</h2>
+                <div class="test-cards-grid">
+                    <div th:each="test : ${algebraTests}" class="test-card">
+                        <div class="test-card-header">
+                            <h3 th:text="${test.name}"></h3>
+                            <span class="difficulty-badge"
+                                  th:classappend="${test.difficulty.name() == 'EASY'} ? 'easy' : (${test.difficulty.name() == 'MEDIUM'} ? 'medium' : 'hard')"
+                                  th:text="${test.difficulty}"></span>
+                        </div>
+                        <p class="test-card-desc" th:text="${test.description}"></p>
+                        <a th:href="@{/tests/{id}(id=${test.id})}" class="test-card-btn">Take Test →</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trigonometry Tests -->
+            <section class="test-section">
+                <h2>📐 Trigonometry Tests</h2>
+                <div class="test-cards-grid">
+                    <div th:each="test : ${trigTests}" class="test-card">
+                        <div class="test-card-header">
+                            <h3 th:text="${test.name}"></h3>
+                            <span class="difficulty-badge"
+                                  th:classappend="${test.difficulty.name() == 'EASY'} ? 'easy' : (${test.difficulty.name() == 'MEDIUM'} ? 'medium' : 'hard')"
+                                  th:text="${test.difficulty}"></span>
+                        </div>
+                        <p class="test-card-desc" th:text="${test.description}"></p>
+                        <a th:href="@{/tests/{id}(id=${test.id})}" class="test-card-btn">Take Test →</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

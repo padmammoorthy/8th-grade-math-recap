@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Practice - 8th Grade Math Recap</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+    <link rel="stylesheet" th:href="@{/css/nav.css}"/>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"/>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <a th:href="@{/lessons}" class="nav-item" title="Lessons">
+                <span class="nav-icon">🎓</span>
+                <span class="nav-label">Lessons</span>
+            </a>
+            <a th:href="@{/quiz}" class="nav-item active" title="Practice">
+                <span class="nav-icon">✏️</span>
+                <span class="nav-label">Practice</span>
+            </a>
+            <a th:href="@{/tests}" class="nav-item" title="Tests">
+                <span class="nav-icon">📝</span>
+                <span class="nav-label">Tests</span>
+            </a>
+            <a th:href="@{/badges}" class="nav-item" title="Badges">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Badges</span>
+            </a>
+            <a th:if="${user != null and user.role == 'ADMIN'}" th:href="@{/admin}" class="nav-item" title="Admin">
+                <span class="nav-icon">🔧</span>
+                <span class="nav-label">Admin</span>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <h1>✏️ Practice Questions</h1>
+                <div class="profile-section" th:if="${user != null}">
+                    <div class="profile-info">
+                        <span class="avatar" th:if="${user.avatarType == 'emoji'}" th:text="${user.avatar}"></span>
+                        <img class="avatar-img" th:if="${user.avatarType == 'image'}" th:src="${user.avatar}" alt="avatar"/>
+                        <span class="display-name" th:text="${user.displayName}"></span>
+                    </div>
+                    <a th:href="@{/logout}" class="sign-out">Sign out</a>
+                </div>
+            </header>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" th:style="'width:' + ${totalPages > 0 ? ((currentPage + 1) * 100 / totalPages) : 0} + '%'"></div>
+                </div>
+                <span class="progress-text">Page <span th:text="${currentPage + 1}"></span> of <span th:text="${totalPages}"></span></span>
+            </div>
+
+            <!-- Questions -->
+            <div class="questions-container">
+                <div th:each="question : ${questions}" class="question-card" th:id="'question-' + ${question.id}">
+                    <div class="lesson-title-bar" th:text="${question.lessonTitle}"></div>
+                    <p class="question-text" th:text="${question.questionText}"></p>
+                    <div class="choices-grid">
+                        <button class="choice-btn" th:data-question="${question.id}" th:data-answer="A"
+                                onclick="checkAnswer(this)">
+                            <span class="choice-letter">A</span> <span th:text="${question.optionA}"></span>
+                        </button>
+                        <button class="choice-btn" th:data-question="${question.id}" th:data-answer="B"
+                                onclick="checkAnswer(this)">
+                            <span class="choice-letter">B</span> <span th:text="${question.optionB}"></span>
+                        </button>
+                        <button class="choice-btn" th:data-question="${question.id}" th:data-answer="C"
+                                onclick="checkAnswer(this)">
+                            <span class="choice-letter">C</span> <span th:text="${question.optionC}"></span>
+                        </button>
+                        <button class="choice-btn" th:data-question="${question.id}" th:data-answer="D"
+                                onclick="checkAnswer(this)">
+                            <span class="choice-letter">D</span> <span th:text="${question.optionD}"></span>
+                        </button>
+                    </div>
+                    <div class="result-area" style="display:none;">
+                        <div class="result-badge"></div>
+                        <div class="hint-widget" style="display:none;">
+                            <span class="hint-icon">💡</span>
+                            <span class="hint-text"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <a th:if="${currentPage > 0}" th:href="@{/quiz(page=${currentPage - 1})}" class="page-btn">← Previous</a>
+                <span class="page-info">Page <span th:text="${currentPage + 1}"></span> of <span th:text="${totalPages}"></span></span>
+                <a th:if="${currentPage < totalPages - 1}" th:href="@{/quiz(page=${currentPage + 1})}" class="page-btn">Next →</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswer(btn) {
+            const questionId = btn.dataset.question;
+            const selectedAnswer = btn.dataset.answer;
+            const card = document.getElementById('question-' + questionId);
+            const buttons = card.querySelectorAll('.choice-btn');
+            const resultArea = card.querySelector('.result-area');
+
+            // Disable all buttons
+            buttons.forEach(b => b.disabled = true);
+
+            fetch('/answer', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: 'questionId=' + questionId + '&selectedAnswer=' + selectedAnswer
+            })
+            .then(response => response.json())
+            .then(data => {
+                resultArea.style.display = 'block';
+                const badge = resultArea.querySelector('.result-badge');
+                const hintWidget = resultArea.querySelector('.hint-widget');
+
+                if (data.correct) {
+                    btn.classList.add('correct');
+                    badge.textContent = '✅ Correct!';
+                    badge.className = 'result-badge correct';
+                } else {
+                    btn.classList.add('wrong');
+                    badge.textContent = '❌ Incorrect';
+                    badge.className = 'result-badge wrong';
+                    // Highlight correct answer
+                    buttons.forEach(b => {
+                        if (b.dataset.answer === data.correctAnswer) {
+                            b.classList.add('correct');
+                        }
+                    });
+                    // Show hint
+                    if (data.hint) {
+                        hintWidget.style.display = 'block';
+                        hintWidget.querySelector('.hint-text').textContent = data.hint;
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
